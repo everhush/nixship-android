@@ -132,6 +132,6 @@ See [Architecture](docs/ARCHITECTURE.md), [Security](docs/SECURITY.md),
 [Operations](docs/OPERATIONS.md), [Testing](docs/TESTING.md), and
 [Releasing](docs/RELEASING.md).
 
-## GSoC 2027 MVP submissions
+## GSoC 2027 prototype submissions
 
-Submit a pull request to the [`mvp-gsoc-2027` branch](https://github.com/everhush/nixship-android/tree/mvp-gsoc-2027/MVP), placing independent work under `MVP/<GitHub username>/`. Submit one consolidated MVP covering the project scope. Start its PR title with `[MVP]` (e.g. `[MVP] your-github-username`). Include source, reproducible run/test instructions, a showcase video link and a live demo URL where applicable. Follow the [official rules](https://discord.com/channels/1576086775686893618/1576086775686893620) and the [project-specific evaluation](https://discord.com/channels/1576086775686893618/1576680686453268640). Do not submit MVPs against the default development branch.
+Submit a pull request to the [`prototype-gsoc-2027` branch](https://github.com/everhush/nixship-android/tree/prototype-gsoc-2027/prototype), placing independent work under `PROTOTYPE/<GitHub username>/`. Submit one consolidated prototype covering the project scope. Start its PR title with `[PROTOTYPE]` (e.g. `[PROTOTYPE] your-github-username`). Include source, reproducible run/test instructions, a showcase video link and a live demo URL where applicable. Follow the [official rules](https://discord.com/channels/1576086775686893618/1576086775686893620) and the [project-specific evaluation](https://discord.com/channels/1576086775686893618/1576680686453268640). Do not submit prototypes against the default development branch.
