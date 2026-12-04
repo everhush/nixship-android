@@ -1,4 +1,4 @@
-# Nix Ship Android: Self-host web applications on your phone: Self-host web apps on your Android phone
+# Nix Ship Android: Self-host web applications on your phone
 
 <p align="center">
   <img src="fastlane/metadata/android/en-US/images/icon.png" width="128" alt="Nix Ship snowflake and ship mark">
