@@ -24,9 +24,6 @@ contains GPLv3 Termux code. See [LICENSE.md](LICENSE.md) and [NOTICE.md](NOTICE.
 Original Nix Ship-specific contributions and brand assets owned by Rituraj Basak are available under
 Apache-2.0 where identified. Inherited GPLv3 code remains GPLv3.
 
-## Get started
-
-Use the [release page](https://github.com/everhush/nixship-android/releases) to check for an available Android APK. Install a trusted release on a compatible ARM64 device, open Nix Ship, and follow the owner setup in the local dashboard. From there, import a trusted Nix flake application and deploy it. The app runs the deployment service on your own device. Check the release notes and physical-device test evidence before relying on a particular device or Android version.
 
 ## How it works
 
