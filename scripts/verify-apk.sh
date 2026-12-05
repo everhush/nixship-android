@@ -40,15 +40,28 @@ if [[ -z "$runtime_system" ]]; then
   exit 2
 fi
 
-grep -F "package: name='$application_id'" <<<"$badging" >/dev/null
-grep -F "versionName='$version_name'" <<<"$badging" >/dev/null
-grep -F "minSdkVersion:'$minimum_sdk'" <<<"$badging" >/dev/null
-grep -F "targetSdkVersion:'$target_sdk'" <<<"$badging" >/dev/null
-grep -F "native-code: '$configured_abi'" <<<"$badging" >/dev/null
+# AAPT2 renamed sdkVersion to minSdkVersion in newer builds. Validate the
+# numeric value under either spelling; conflicting or missing fields fail.
+check_badging() {
+  local field="$1" expected="$2"
+  if ! grep -F "$expected" <<<"$badging" >/dev/null; then
+    printf 'APK badging mismatch: %s (expected %s).\n' "$field" "$expected" >&2
+    exit 1
+  fi
+}
+check_badging 'package' "package: name='$application_id'"
+check_badging 'version' "versionName='$version_name'"
+min_sdk_values="$(sed -nE "s/^(minSdkVersion|sdkVersion):'([^']+)'[[:space:]]*$/\2/p" <<<"$badging" | sort -u)"
+if [[ "$min_sdk_values" != "$minimum_sdk" ]]; then
+  printf 'APK minimum SDK mismatch (expected %s).\n' "$minimum_sdk" >&2
+  exit 1
+fi
+check_badging 'target SDK' "targetSdkVersion:'$target_sdk'"
+check_badging 'native ABI' "native-code: '$configured_abi'"
 
 unexpected_native_library="$(
   unzip -Z1 "$apk_path" |
-    awk -v expected="lib/$configured_abi/" '/^lib\// && index($0, expected) != 1 { print; exit }'
+    awk -v expected="lib/$configured_abi/" '/^lib\// && index($0, expected) != 1 && !found { print; found=1 }'
 )"
 if [[ -n "$unexpected_native_library" ]]; then
   echo "APK contains an unexpected ABI: $unexpected_native_library" >&2
