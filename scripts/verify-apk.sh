@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+trap 'printf "APK verification failed at line %s (exit %s).\\n" "$LINENO" "$?" >&2' ERR
 
 repository_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 configuration_file="$repository_root/config/product.json"
@@ -134,7 +135,7 @@ for required_asset in runtime.json runtime.nar.bundle; do
 done
 
 provenance="$(unzip -p "$apk_path" "assets/$asset_directory/runtime.json")"
-jq -e \
+if ! jq -e \
   --arg repository "$(jq -r '.controlPlane.repositoryUrl' "$configuration_file")" \
   --arg branch "$(jq -r '.controlPlane.branch' "$configuration_file")" \
   --arg revision "$(jq -r '.controlPlane.revision' "$configuration_file")" \
@@ -151,7 +152,10 @@ jq -e \
     (.archiveSha256 | test("^[0-9a-f]{64}$")) and
     (.archiveBytes > 0 and .archiveBytes <= $archiveMaxBytes)
   ' \
-  <<<"$provenance" >/dev/null
+  <<<"$provenance" >/dev/null; then
+  echo "Bundled runtime provenance does not match the configured repository, revision, system, or archive metadata." >&2
+  exit 1
+fi
 
 runtime_asset="assets/$asset_directory/$(jq -r '.archive' <<<"$provenance")"
 expected_archive_sha256="$(jq -r '.archiveSha256' <<<"$provenance")"
@@ -167,7 +171,7 @@ if [[ "$actual_archive_bytes" != "$expected_archive_bytes" ]]; then
   exit 1
 fi
 
-"$zipalign" -c -P 16 4 "$apk_path" >/dev/null
+"$zipalign" -c -v -P 16 4 "$apk_path"
 printf 'Verified %s (%s, SDK %s-%s, bootstrap %s bytes, proot TLS %s/page %s, Nix Ship %s, runtime %s bytes)\n' \
   "$application_id" "$configured_abi" "$minimum_sdk" "$target_sdk" \
   "$actual_bootstrap_bytes" "$actual_tls_alignment" "$expected_page_alignment" \
