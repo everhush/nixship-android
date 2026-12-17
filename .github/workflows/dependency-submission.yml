@@ -1,0 +1,43 @@
+name: Gradle dependency submission
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    if: github.repository == 'everhush/nixship-android' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - name: Check out trusted default branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@630ae543ea3a38a9a4166f03376c02c50f408342 # v31.11.0
+        with:
+          nix_path: nixpkgs=channel:nixos-unstable
+
+      - name: Export the repository's pinned JDK and Android SDK
+        run: |
+          nix develop --command bash -c '
+            test -x "$JAVA_HOME/bin/java"
+            test -d "$ANDROID_SDK_ROOT"
+            printf "JAVA_HOME=%s\nANDROID_HOME=%s\nANDROID_SDK_ROOT=%s\nANDROID_NDK_ROOT=%s\n" \
+              "$JAVA_HOME" "$ANDROID_SDK_ROOT" "$ANDROID_SDK_ROOT" "$ANDROID_NDK_ROOT" >> "$GITHUB_ENV"
+            printf "%s/bin\n" "$JAVA_HOME" >> "$GITHUB_PATH"
+          '
+
+      - name: Generate and submit the resolved dependency graph
+        uses: gradle/actions/dependency-submission@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+        with:
+          dependency-graph: generate-and-submit
+          cache-provider: basic
