@@ -106,7 +106,9 @@ jobs:
         run: nix flake check --print-build-logs
 
       - name: Check automation scripts
-        run: nix develop --command shellcheck scripts/*.sh
+        run: |
+          test -x scripts/verify-apk.sh
+          nix develop --command shellcheck scripts/*.sh
 
       - name: Run Android unit tests and lint
         run: nix develop --command gradle :app:testDebugUnitTest :app:lintDebug --no-daemon

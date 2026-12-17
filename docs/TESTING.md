@@ -84,3 +84,7 @@ Production acceptance requires successful runs on two physical ARM64 devices fro
 Record Android version, fingerprint, battery configuration, test report, APK SHA-256, and embedded
 Nix Ship revision. Force-stop recovery cannot be promised because Android explicitly suppresses
 force-stopped applications until the user launches them.
+
+## Dependency graph submission
+
+The repository-managed Gradle dependency submission workflow uses the JDK and Android SDK from the pinned Nix development shell. It submits the resolved graph on the trusted default branch and does not build or sign an APK. GitHub's managed automatic submission has used Java 21, which is incompatible with the current Gradle 7.5 wrapper. After confirming the repository-managed submission succeeds, disable only duplicate automatic dependency submission for this repository if it continues to fail. Keep the dependency graph, Dependabot alerts, and dependency submission workflow enabled.
