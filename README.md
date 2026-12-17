@@ -4,8 +4,7 @@
   <img src="fastlane/metadata/android/en-US/images/icon.png" width="128" alt="Nix Ship snowflake and ship mark">
 </p>
 
-[Nix Ship](https://github.com/everhush/nixship) for Android turns one ARM64 Android device into a
-self-contained Nix Ship server and its management client. The APK installs Nix-on-Droid, starts the
+[Nix Ship](https://github.com/everhush/nixship) for Android is a mobile self-hosting platform that turns an ARM64 Android phone into an application server with its own deployment dashboard. Run compatible web applications on your device, monitor deployments and access them over a local network or an optional public tunnel. The APK installs Nix-on-Droid, starts the
 bundled Nix Ship control plane inside a foreground service, and opens the loopback dashboard in a
 hardened WebView. No separately hosted Nix Ship service is required.
 
@@ -16,7 +15,7 @@ hardened WebView. No separately hosted Nix Ship service is required.
 3. Install the APK, open the app and complete owner setup when the local dashboard becomes ready.
 4. Connect a trusted repository with a compatible Nix flake and follow the application deployment steps below.
 
-Use your phone to run a personal website or another compatible trusted workload, subject to available device resources, Android lifecycle restrictions and network access. Do not assume every desktop Nix application can run on Android.
+Use your phone to host a personal website, test a web application or run another compatible trusted workload without a dedicated server. Availability depends on device resources, Android lifecycle restrictions and network access. Do not assume every desktop Nix application can run on Android.
 
 This is a downstream fork of
 [nix-community/nix-on-droid-app](https://github.com/nix-community/nix-on-droid-app), which in turn
