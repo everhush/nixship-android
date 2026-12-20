@@ -83,6 +83,14 @@ esac
 CLASSPATH=$APP_HOME/gradle/wrapper/gradle-wrapper.jar
 
 
+# Gradle 7.5 and Android Gradle Plugin 7.4 require a compatible JDK.
+# GitHub's managed dependency submission selects JDK 21; use the hosted
+# runner's bundled JDK 17 for this wrapper, leaving local environments intact.
+if [ "${GITHUB_ACTIONS:-}" = "true" ] && [ -n "${JAVA_HOME_17_X64:-}" ] && [ -x "$JAVA_HOME_17_X64/bin/java" ]; then
+    JAVA_HOME="$JAVA_HOME_17_X64"
+    export JAVA_HOME
+fi
+
 # Determine the Java command to use to start the JVM.
 if [ -n "$JAVA_HOME" ] ; then
     if [ -x "$JAVA_HOME/jre/sh/java" ] ; then
