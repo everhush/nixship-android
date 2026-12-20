@@ -1,5 +1,7 @@
 # Nix Ship Android: Self-host web applications on your phone
 
+[AI usage policy](https://everhush.org/ai-policy)
+
 <p align="center">
   <img src="fastlane/metadata/android/en-US/images/icon.png" width="128" alt="Nix Ship snowflake and ship mark">
 </p>
